@@ -1,0 +1,3 @@
+com\csjl\soporte\controller\AuthControllerIntegrationTest.class
+com\csjl\soporte\repository\TicketRepositoryTest.class
+com\csjl\soporte\service\TicketServiceTest.class

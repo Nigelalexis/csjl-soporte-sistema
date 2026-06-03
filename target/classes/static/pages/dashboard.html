@@ -1,0 +1,1823 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard – CSJL Soporte</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --navy: #0d1b2a;
+        --navy-mid: #1b2d42;
+        --navy-light: #263d55;
+        --gold: #c8a84b;
+        --gold-light: #e8cc7a;
+        --cream: #f5f0e8;
+        --surface: #162232;
+      }
+      * {
+        font-family: "DM Sans", sans-serif;
+      }
+      h1,
+      h2,
+      h3,
+      .font-syne {
+        font-family: "Syne", sans-serif;
+      }
+
+      body {
+        background: #0d1b2a;
+        color: var(--cream);
+        min-height: 100vh;
+      }
+
+      /* Sidebar */
+      .sidebar {
+        background: var(--surface);
+        border-right: 1px solid rgba(200, 168, 75, 0.12);
+        width: 260px;
+        min-height: 100vh;
+        position: fixed;
+        left: 0;
+        top: 0;
+        display: flex;
+        flex-direction: column;
+        z-index: 50;
+        transition: transform 0.3s;
+      }
+      .sidebar-logo {
+        padding: 28px 24px 20px;
+        border-bottom: 1px solid rgba(200, 168, 75, 0.1);
+      }
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 20px;
+        margin: 2px 8px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.2s;
+        color: rgba(245, 240, 232, 0.55);
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .nav-item:hover {
+        background: rgba(200, 168, 75, 0.08);
+        color: var(--gold-light);
+      }
+      .nav-item.active {
+        background: linear-gradient(
+          135deg,
+          rgba(200, 168, 75, 0.18),
+          rgba(200, 168, 75, 0.06)
+        );
+        color: var(--gold);
+        border-left: 2px solid var(--gold);
+        margin-left: 6px;
+        padding-left: 18px;
+      }
+
+      /* Main content */
+      .main {
+        margin-left: 260px;
+        padding: 28px;
+        min-height: 100vh;
+      }
+
+      /* Cards */
+      .stat-card {
+        background: var(--surface);
+        border: 1px solid rgba(200, 168, 75, 0.1);
+        border-radius: 16px;
+        padding: 24px;
+        transition: all 0.25s;
+      }
+      .stat-card:hover {
+        border-color: rgba(200, 168, 75, 0.25);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Table */
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .data-table th {
+        padding: 12px 16px;
+        text-align: left;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: rgba(200, 168, 75, 0.7);
+        background: rgba(200, 168, 75, 0.04);
+        border-bottom: 1px solid rgba(200, 168, 75, 0.1);
+      }
+      .data-table td {
+        padding: 14px 16px;
+        font-size: 13px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        color: rgba(245, 240, 232, 0.85);
+      }
+      .data-table tr:hover td {
+        background: rgba(200, 168, 75, 0.03);
+      }
+
+      /* Badges */
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .badge-pendiente {
+        background: rgba(230, 176, 0, 0.15);
+        color: #e6b000;
+        border: 1px solid rgba(230, 176, 0, 0.25);
+      }
+      .badge-asignado {
+        background: rgba(52, 152, 219, 0.15);
+        color: #5dade2;
+        border: 1px solid rgba(52, 152, 219, 0.25);
+      }
+      .badge-en_proceso {
+        background: rgba(230, 126, 34, 0.15);
+        color: #f39c12;
+        border: 1px solid rgba(230, 126, 34, 0.25);
+      }
+      .badge-resuelto {
+        background: rgba(39, 174, 96, 0.15);
+        color: #58d68d;
+        border: 1px solid rgba(39, 174, 96, 0.25);
+      }
+      .badge-cerrado {
+        background: rgba(100, 100, 110, 0.15);
+        color: #aaa;
+        border: 1px solid rgba(150, 150, 160, 0.25);
+      }
+      .badge-critica {
+        background: rgba(192, 57, 43, 0.18);
+        color: #f1948a;
+        border: 1px solid rgba(192, 57, 43, 0.3);
+      }
+      .badge-alta {
+        background: rgba(230, 126, 34, 0.15);
+        color: #f0b27a;
+        border: 1px solid rgba(230, 126, 34, 0.25);
+      }
+      .badge-media {
+        background: rgba(52, 152, 219, 0.12);
+        color: #85c1e9;
+        border: 1px solid rgba(52, 152, 219, 0.2);
+      }
+      .badge-baja {
+        background: rgba(39, 174, 96, 0.1);
+        color: #82e0aa;
+        border: 1px solid rgba(39, 174, 96, 0.15);
+      }
+
+      /* Panel */
+      .panel {
+        background: var(--surface);
+        border: 1px solid rgba(200, 168, 75, 0.1);
+        border-radius: 16px;
+      }
+      .panel-header {
+        padding: 20px 24px;
+        border-bottom: 1px solid rgba(200, 168, 75, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      /* Buttons */
+      .btn-gold {
+        background: linear-gradient(135deg, var(--gold), #8a6020);
+        color: var(--navy);
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        padding: 9px 18px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .btn-gold:hover {
+        background: linear-gradient(135deg, var(--gold-light), var(--gold));
+        transform: translateY(-1px);
+      }
+      .btn-outline {
+        background: transparent;
+        border: 1px solid rgba(200, 168, 75, 0.3);
+        color: var(--gold);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 9px 18px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .btn-outline:hover {
+        background: rgba(200, 168, 75, 0.08);
+        border-color: var(--gold);
+      }
+
+      /* Modal */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(4px);
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .modal {
+        background: var(--navy-mid);
+        border: 1px solid rgba(200, 168, 75, 0.2);
+        border-radius: 20px;
+        width: 100%;
+        max-width: 520px;
+        max-height: 90vh;
+        overflow-y: auto;
+        padding: 32px;
+        box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+      }
+      .form-label {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: rgba(200, 168, 75, 0.7);
+        margin-bottom: 6px;
+      }
+      .form-input,
+      .form-select,
+      .form-textarea {
+        width: 100%;
+        background: rgba(13, 27, 42, 0.7);
+        border: 1px solid rgba(200, 168, 75, 0.2);
+        color: var(--cream);
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 13px;
+        font-family: "DM Sans", sans-serif;
+        transition: all 0.2s;
+      }
+      .form-input:focus,
+      .form-select:focus,
+      .form-textarea:focus {
+        outline: none;
+        border-color: var(--gold);
+        box-shadow: 0 0 0 3px rgba(200, 168, 75, 0.1);
+      }
+      .form-select option {
+        background: #162232;
+      }
+      .form-textarea {
+        min-height: 80px;
+        resize: vertical;
+      }
+
+      /* Mobile sidebar */
+      @media (max-width: 768px) {
+        .sidebar {
+          transform: translateX(-100%);
+        }
+        .sidebar.open {
+          transform: translateX(0);
+        }
+        .main {
+          margin-left: 0;
+          padding: 16px;
+        }
+      }
+
+      /* Animations */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .fade-in {
+        animation: fadeIn 0.4s ease both;
+      }
+
+      /* Progress ring */
+      .ring-base {
+        stroke: rgba(200, 168, 75, 0.1);
+      }
+      .ring-fill {
+        stroke: var(--gold);
+        transition: stroke-dashoffset 0.6s ease;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="flex items-center gap-3">
+          <div
+            class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
+            style="background: linear-gradient(135deg, #c8a84b, #8a6020)"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="#0d1b2a"
+              stroke-width="2.2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"
+              />
+            </svg>
+          </div>
+          <div>
+            <p class="font-syne font-bold text-sm" style="color: var(--cream)">
+              CSJL Soporte
+            </p>
+            <p class="text-xs" style="color: rgba(200, 168, 75, 0.6)">
+              Gestión TI
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex-1 py-4 overflow-y-auto">
+        <p
+          class="text-xs font-bold uppercase tracking-widest px-8 mb-3 mt-2"
+          style="color: rgba(200, 168, 75, 0.35)"
+        >
+          Principal
+        </p>
+        <div class="nav-item active" onclick="showSection('dashboard')">
+          <svg
+            class="w-4 h-4 flex-shrink-0"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+          </svg>
+          Dashboard
+        </div>
+        <div class="nav-item" onclick="showSection('tickets')">
+          <svg
+            class="w-4 h-4 flex-shrink-0"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414A1 1 0 0120 9.414V19a2 2 0 01-2 2z"
+            />
+          </svg>
+          Tickets
+        </div>
+        <div class="nav-item" onclick="showSection('eliminados')">
+          <svg
+            class="w-4 h-4 flex-shrink-0"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5-3h4m-6 3h8"
+            />
+          </svg>
+          Tickets Eliminados
+        </div>
+        <div class="nav-item" onclick="showSection('incidencias')">
+          <svg
+            class="w-4 h-4 flex-shrink-0"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+            />
+          </svg>
+          Incidencias
+        </div>
+        <div class="nav-item" onclick="showSection('equipos')">
+          <svg
+            class="w-4 h-4 flex-shrink-0"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <rect x="2" y="3" width="20" height="14" rx="2" />
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M8 21h8m-4-4v4"
+            />
+          </svg>
+          Equipos
+        </div>
+        <div class="nav-item" onclick="showSection('repuestos')">
+          <svg
+            class="w-4 h-4 flex-shrink-0"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10"
+            />
+          </svg>
+          Repuestos
+        </div>
+        <div class="nav-item" onclick="showSection('usuarios')">
+          <svg
+            class="w-4 h-4 flex-shrink-0"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197"
+            />
+          </svg>
+          Usuarios
+        </div>
+      </nav>
+
+      <!-- User info bottom -->
+      <div
+        class="p-4 mx-2 mb-4 rounded-xl"
+        style="
+          background: rgba(200, 168, 75, 0.06);
+          border: 1px solid rgba(200, 168, 75, 0.1);
+        "
+      >
+        <div class="flex items-center gap-3">
+          <div
+            class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold"
+            style="
+              background: linear-gradient(135deg, #c8a84b, #8a6020);
+              color: #0d1b2a;
+            "
+            id="userAvatar"
+          >
+            --
+          </div>
+          <div class="flex-1 min-w-0">
+            <p
+              class="text-sm font-semibold truncate"
+              style="color: var(--cream)"
+              id="userName"
+            >
+              --
+            </p>
+            <p
+              class="text-xs truncate"
+              style="color: rgba(200, 168, 75, 0.6)"
+              id="userRol"
+            >
+              --
+            </p>
+          </div>
+          <button
+            onclick="logout()"
+            title="Cerrar sesión"
+            class="text-xs p-1.5 rounded-lg hover:bg-white/10 transition-colors"
+            style="color: rgba(245, 240, 232, 0.4)"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MOBILE HEADER -->
+    <header
+      class="md:hidden fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-4 h-14"
+      style="
+        background: var(--surface);
+        border-bottom: 1px solid rgba(200, 168, 75, 0.1);
+      "
+    >
+      <button
+        onclick="document.getElementById('sidebar').classList.toggle('open')"
+        style="color: var(--gold)"
+      >
+        <svg
+          class="w-6 h-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M4 6h16M4 12h16M4 18h16"
+          />
+        </svg>
+      </button>
+      <span class="font-syne font-bold text-sm" style="color: var(--cream)"
+        >CSJL Soporte</span
+      >
+      <div class="w-6"></div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main pt-14 md:pt-0">
+      <!-- ============ DASHBOARD ============ -->
+      <section id="sec-dashboard" class="fade-in">
+        <div class="flex items-center justify-between mb-8">
+          <div>
+            <h2
+              class="font-syne text-2xl font-bold"
+              style="color: var(--cream)"
+            >
+              Dashboard
+            </h2>
+            <p
+              class="text-sm mt-1"
+              style="color: rgba(245, 240, 232, 0.45)"
+              id="greeting"
+            >
+              Bienvenido
+            </p>
+          </div>
+          <button class="btn-gold" onclick="openModal('modalNuevoTicket')">
+            + Nuevo Ticket
+          </button>
+        </div>
+
+        <!-- Stats grid -->
+        <div
+          class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 mb-8"
+          id="statsGrid"
+        >
+          <!-- Loaded dynamically -->
+        </div>
+
+        <!-- Recientes -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="font-syne font-bold" style="color: var(--cream)">
+              Tickets Recientes
+            </h3>
+            <button class="btn-outline" onclick="showSection('tickets')">
+              Ver todos
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="data-table" id="tblRecientes">
+              <thead>
+                <tr>
+                  <th>N° Ticket</th>
+                  <th>Incidencia</th>
+                  <th>Prioridad</th>
+                  <th>Estado</th>
+                  <th>Creado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyRecientes">
+                <tr>
+                  <td
+                    colspan="6"
+                    class="text-center py-8"
+                    style="color: rgba(245, 240, 232, 0.3)"
+                  >
+                    Cargando...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TICKETS ============ -->
+      <section id="sec-tickets" class="fade-in hidden">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="font-syne text-2xl font-bold" style="color: var(--cream)">
+            Gestión de Tickets
+          </h2>
+          <button class="btn-gold" onclick="openModal('modalNuevoTicket')">
+            + Nuevo Ticket
+          </button>
+        </div>
+        <!-- Filtros -->
+        <div class="flex flex-wrap gap-2 mb-6">
+          <button class="tab-btn active" data-estado="">Todos</button>
+          <button class="tab-btn" data-estado="PENDIENTE">Pendientes</button>
+          <button class="tab-btn" data-estado="ASIGNADO">Asignados</button>
+          <button class="tab-btn" data-estado="EN_PROCESO">En Proceso</button>
+          <button class="tab-btn" data-estado="CERRADO">Cerrados</button>
+        </div>
+        <div class="panel">
+          <div class="overflow-x-auto">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>N° Ticket</th>
+                  <th>Incidencia</th>
+                  <th>Tipo</th>
+                  <th>Técnico</th>
+                  <th>Prioridad</th>
+                  <th>Estado</th>
+                  <th>Creado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyTickets">
+                <tr>
+                  <td
+                    colspan="8"
+                    class="text-center py-8"
+                    style="color: rgba(245, 240, 232, 0.3)"
+                  >
+                    Cargando...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TICKETS ELIMINADOS -->
+      <section id="sec-eliminados" class="fade-in hidden">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="font-syne text-2xl font-bold" style="color: var(--cream)">
+            Tickets Eliminados
+          </h2>
+        </div>
+
+        <div class="panel">
+          <div class="overflow-x-auto">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>N° Ticket</th>
+                  <th>Incidencia</th>
+                  <th>Tipo</th>
+                  <th>Prioridad</th>
+                  <th>Estado</th>
+                  <th>Fecha Eliminación</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyEliminados"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ INCIDENCIAS ============ -->
+      <section id="sec-incidencias" class="fade-in hidden">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="font-syne text-2xl font-bold" style="color: var(--cream)">
+            Incidencias
+          </h2>
+        </div>
+        <div class="panel">
+          <div class="overflow-x-auto">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Título</th>
+                  <th>Tipo</th>
+                  <th>Prioridad</th>
+                  <th>Estado</th>
+                  <th>Usuario</th>
+                  <th>Equipo</th>
+                  <th>Fecha</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyIncidencias">
+                <tr>
+                  <td
+                    colspan="8"
+                    class="text-center py-8"
+                    style="color: rgba(245, 240, 232, 0.3)"
+                  >
+                    Cargando...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ EQUIPOS ============ -->
+      <section id="sec-equipos" class="fade-in hidden">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="font-syne text-2xl font-bold" style="color: var(--cream)">
+            Equipos Tecnológicos
+          </h2>
+          <button class="btn-gold" onclick="openModal('modalNuevoEquipo')">
+            + Registrar Equipo
+          </button>
+        </div>
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"
+          id="gridEquipos"
+        >
+          <div
+            class="stat-card text-center py-8"
+            style="color: rgba(245, 240, 232, 0.3)"
+          >
+            Cargando...
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ REPUESTOS ============ -->
+      <section id="sec-repuestos" class="fade-in hidden">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="font-syne text-2xl font-bold" style="color: var(--cream)">
+            Inventario de Repuestos
+          </h2>
+          <button class="btn-gold" onclick="openModal('modalNuevoRepuesto')">
+            + Nuevo Repuesto
+          </button>
+        </div>
+        <div class="panel">
+          <div class="overflow-x-auto">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Nombre</th>
+                  <th>Stock</th>
+                  <th>Stock Mínimo</th>
+                  <th>Unidad</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyRepuestos">
+                <tr>
+                  <td
+                    colspan="7"
+                    class="text-center py-8"
+                    style="color: rgba(245, 240, 232, 0.3)"
+                  >
+                    Cargando...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ USUARIOS ============ -->
+      <section id="sec-usuarios" class="fade-in hidden">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="font-syne text-2xl font-bold" style="color: var(--cream)">
+            Gestión de Usuarios
+          </h2>
+          <button class="btn-gold" onclick="openModal('modalNuevoUsuario')">
+            + Nuevo Usuario
+          </button>
+        </div>
+        <div class="panel">
+          <div class="overflow-x-auto">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Email</th>
+                  <th>Área</th>
+                  <th>Cargo</th>
+                  <th>Rol</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyUsuarios">
+                <tr>
+                  <td
+                    colspan="6"
+                    class="text-center py-8"
+                    style="color: rgba(245, 240, 232, 0.3)"
+                  >
+                    Cargando...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ MODALES ============ -->
+
+    <!-- Nuevo Ticket -->
+    <div class="modal-backdrop hidden" id="modalNuevoTicket">
+      <div class="modal">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="font-syne font-bold text-xl" style="color: var(--cream)">
+            Nuevo Ticket de Soporte
+          </h3>
+          <button
+            onclick="closeModal('modalNuevoTicket')"
+            style="color: rgba(245, 240, 232, 0.4)"
+            class="hover:text-white transition-colors"
+          >
+            ✕
+          </button>
+        </div>
+        <form id="formNuevoTicket" class="space-y-4">
+          <div>
+            <label class="form-label">Título de la incidencia *</label>
+            <input
+              type="text"
+              name="titulo"
+              class="form-input"
+              required
+              placeholder="Ej. PC no enciende en Sala 5"
+            />
+          </div>
+          <div>
+            <label class="form-label">Descripción detallada *</label>
+            <textarea
+              name="descripcion"
+              class="form-textarea"
+              required
+              placeholder="Describe el problema con el mayor detalle posible..."
+            ></textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="form-label">Tipo *</label>
+              <select name="tipo" class="form-select">
+                <option value="HARDWARE">Hardware</option>
+                <option value="SOFTWARE">Software</option>
+                <option value="RED">Red</option>
+                <option value="OTRO">Otro</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Prioridad *</label>
+              <select name="prioridad" class="form-select">
+                <option value="BAJA">Baja</option>
+                <option value="MEDIA" selected>Media</option>
+                <option value="ALTA">Alta</option>
+                <option value="CRITICA">Crítica</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="form-label">Equipo afectado (opcional)</label>
+            <select name="equipoId" class="form-select" id="selectEquipo">
+              <option value="">-- Sin equipo específico --</option>
+            </select>
+          </div>
+          <div class="flex gap-3 pt-2">
+            <button
+              type="button"
+              class="btn-outline flex-1"
+              onclick="closeModal('modalNuevoTicket')"
+            >
+              Cancelar
+            </button>
+            <button type="submit" class="btn-gold flex-1">Crear Ticket</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Editar Ticket -->
+
+    <div class="modal-backdrop hidden" id="modalEditarTicket">
+      <div class="modal">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="font-syne font-bold text-xl" style="color: var(--cream)">
+            Editar Ticket
+          </h3>
+          <button
+            onclick="closeModal('modalEditarTicket')"
+            style="color: rgba(245, 240, 232, 0.4)"
+          >
+            ✕
+          </button>
+        </div>
+
+        <input type="hidden" id="editTicketId" />
+
+        <div class="space-y-4">
+          <!-- NUEVOS CAMPOS -->
+          <div>
+            <label class="form-label">Título</label>
+            <input type="text" id="editTitulo" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">Descripción</label>
+            <textarea id="editDescripcion" class="form-textarea"></textarea>
+          </div>
+
+          <div>
+            <label class="form-label">Tipo</label>
+            <select id="editTipo" class="form-select">
+              <option value="HARDWARE">Hardware</option>
+              <option value="SOFTWARE">Software</option>
+              <option value="RED">Red</option>
+              <option value="OTRO">Otro</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="form-label">Prioridad</label>
+            <select id="editPrioridad" class="form-select">
+              <option value="BAJA">Baja</option>
+              <option value="MEDIA">Media</option>
+              <option value="ALTA">Alta</option>
+              <option value="CRITICA">Crítica</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="form-label">Estado</label>
+            <select id="editEstado" class="form-select">
+              <option value="PENDIENTE">Pendiente</option>
+              <option value="ASIGNADO">Asignado</option>
+              <option value="EN_PROCESO">En proceso</option>
+              <option value="RESUELTO">Resuelto</option>
+              <option value="CERRADO">Cerrado</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="form-label">Observaciones</label>
+            <textarea id="editObservaciones" class="form-textarea"></textarea>
+          </div>
+
+          <div class="flex gap-3 pt-2">
+            <button
+              class="btn-outline flex-1"
+              type="button"
+              onclick="closeModal('modalEditarTicket')"
+            >
+              Cancelar
+            </button>
+            <button
+              class="btn-gold flex-1"
+              type="button"
+              onclick="guardarEdicionTicket()"
+            >
+              Guardar Cambios
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Asignar Técnico -->
+    <div class="modal-backdrop hidden" id="modalAsignar">
+      <div class="modal">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="font-syne font-bold text-xl" style="color: var(--cream)">
+            Asignar Técnico
+          </h3>
+          <button
+            onclick="closeModal('modalAsignar')"
+            style="color: rgba(245, 240, 232, 0.4)"
+          >
+            ✕
+          </button>
+        </div>
+        <div
+          class="mb-4 p-4 rounded-xl"
+          style="background: rgba(200, 168, 75, 0.06)"
+        >
+          <p class="text-xs" style="color: rgba(200, 168, 75, 0.7)">TICKET</p>
+          <p
+            id="asignarTicketInfo"
+            class="font-semibold mt-1"
+            style="color: var(--cream)"
+          >
+            --
+          </p>
+        </div>
+        <div class="space-y-4">
+          <div>
+            <label class="form-label">Técnico disponible *</label>
+            <select id="selectTecnico" class="form-select">
+              <option value="">-- Seleccionar técnico --</option>
+            </select>
+          </div>
+          <div class="flex gap-3">
+            <button
+              class="btn-outline flex-1"
+              onclick="closeModal('modalAsignar')"
+            >
+              Cancelar
+            </button>
+            <button class="btn-gold flex-1" onclick="confirmarAsignacion()">
+              Asignar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cerrar Ticket -->
+    <div class="modal-backdrop hidden" id="modalCerrar">
+      <div class="modal">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="font-syne font-bold text-xl" style="color: var(--cream)">
+            Cerrar Ticket
+          </h3>
+          <button
+            onclick="closeModal('modalCerrar')"
+            style="color: rgba(245, 240, 232, 0.4)"
+          >
+            ✕
+          </button>
+        </div>
+        <div class="space-y-4">
+          <div>
+            <label class="form-label">Solución aplicada *</label>
+            <textarea
+              id="inputSolucion"
+              class="form-textarea"
+              required
+              placeholder="Describe la solución implementada..."
+            ></textarea>
+          </div>
+          <div>
+            <label class="form-label">Observaciones adicionales</label>
+            <textarea
+              id="inputObservaciones"
+              class="form-textarea"
+              placeholder="Recomendaciones, observaciones..."
+            ></textarea>
+          </div>
+          <div class="flex gap-3">
+            <button
+              class="btn-outline flex-1"
+              onclick="closeModal('modalCerrar')"
+            >
+              Cancelar
+            </button>
+            <button class="btn-gold flex-1" onclick="confirmarCierre()">
+              Cerrar Ticket
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Historial Ticket -->
+    <div class="modal-backdrop hidden" id="modalHistorial">
+      <div class="modal" style="max-width: 580px">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="font-syne font-bold text-xl" style="color: var(--cream)">
+            Historial de Atención
+          </h3>
+          <button
+            onclick="closeModal('modalHistorial')"
+            style="color: rgba(245, 240, 232, 0.4)"
+          >
+            ✕
+          </button>
+        </div>
+        <div id="historialContent" class="space-y-3"></div>
+      </div>
+    </div>
+
+    <style>
+      .tab-btn {
+        padding: 7px 16px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        border: 1px solid rgba(200, 168, 75, 0.2);
+        color: rgba(245, 240, 232, 0.5);
+        cursor: pointer;
+        transition: all 0.2s;
+        background: transparent;
+      }
+      .tab-btn:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+      .tab-btn.active {
+        background: rgba(200, 168, 75, 0.15);
+        color: var(--gold);
+        border-color: var(--gold);
+      }
+    </style>
+
+    <script>
+      const API = "";
+      const token = () => localStorage.getItem("token");
+      const usuarioId = () => localStorage.getItem("usuarioId");
+      const rol = () => localStorage.getItem("rol");
+
+      const headers = () => ({
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token()}`,
+      });
+
+      // Auth guard
+      if (!token()) window.location.href = "/";
+
+      // Init user info
+      document.getElementById("userName").textContent =
+        localStorage.getItem("nombreCompleto") || "--";
+      document.getElementById("userRol").textContent = rol() || "--";
+      document.getElementById("userAvatar").textContent = (
+        localStorage.getItem("nombreCompleto") || "U"
+      )
+        .substring(0, 2)
+        .toUpperCase();
+      document.getElementById("greeting").textContent =
+        `Bienvenido, ${localStorage.getItem("nombreCompleto")}`;
+
+      // Section management
+      function showSection(name) {
+        document
+          .querySelectorAll("section[id^=sec-]")
+          .forEach((s) => s.classList.add("hidden"));
+        document.getElementById(`sec-${name}`).classList.remove("hidden");
+        document
+          .querySelectorAll(".nav-item")
+          .forEach((n) => n.classList.remove("active"));
+        document.querySelectorAll(".nav-item").forEach((n) => {
+          if (n.getAttribute("onclick")?.includes(name))
+            n.classList.add("active");
+        });
+        document.getElementById("sidebar").classList.remove("open");
+        if (name === "dashboard") loadDashboard();
+        if (name === "tickets") loadTickets();
+        if (name === "eliminados") loadEliminados();
+        if (name === "incidencias") loadIncidencias();
+        if (name === "equipos") loadEquipos();
+        if (name === "repuestos") loadRepuestos();
+        if (name === "usuarios") loadUsuarios();
+      }
+
+      // Modal helpers
+      function openModal(id) {
+        document.getElementById(id).classList.remove("hidden");
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.add("hidden");
+      }
+      document.querySelectorAll(".modal-backdrop").forEach((m) => {
+        m.addEventListener("click", (e) => {
+          if (e.target === m) m.classList.add("hidden");
+        });
+      });
+
+      // ---- LOADERS ----
+
+      async function loadDashboard() {
+        const res = await fetch(`${API}/api/tickets/estadisticas`, {
+          headers: headers(),
+        });
+        const data = await res.json();
+        if (!data.success) return;
+        const s = data.data;
+
+        const stats = [
+          { label: "Total", val: s.total, color: "#c8a84b", icon: "📋" },
+          {
+            label: "Pendientes",
+            val: s.pendientes,
+            color: "#e6b000",
+            icon: "⏳",
+          },
+          {
+            label: "Asignados",
+            val: s.asignados,
+            color: "#5dade2",
+            icon: "👤",
+          },
+          {
+            label: "En Proceso",
+            val: s.enProceso,
+            color: "#f39c12",
+            icon: "🔧",
+          },
+          {
+            label: "Resueltos",
+            val: s.resueltos,
+            color: "#58d68d",
+            icon: "✅",
+          },
+          { label: "Cerrados", val: s.cerrados, color: "#888", icon: "🔒" },
+        ];
+
+        document.getElementById("statsGrid").innerHTML = stats
+          .map(
+            (st) => `
+    <div class="stat-card cursor-default">
+      <div class="text-2xl mb-2">${st.icon}</div>
+      <div class="font-syne font-bold text-3xl" style="color:${st.color}">${st.val}</div>
+      <div class="text-xs mt-1 font-semibold uppercase tracking-wide" style="color:rgba(245,240,232,.45)">${st.label}</div>
+    </div>
+  `,
+          )
+          .join("");
+
+        // Recent tickets
+        const tr = await fetch(`${API}/api/tickets`, { headers: headers() });
+        const td = await tr.json();
+        const tickets = (td.data || []).slice(0, 8);
+        document.getElementById("tbodyRecientes").innerHTML = renderTicketRows(
+          tickets,
+          true,
+        );
+      }
+
+      async function loadTickets(estado = "") {
+        let url = `${API}/api/tickets`;
+        const res = await fetch(url, { headers: headers() });
+        const data = await res.json();
+        let tickets = data.data || [];
+        if (estado) tickets = tickets.filter((t) => t.estado === estado);
+        document.getElementById("tbodyTickets").innerHTML = renderTicketRows(
+          tickets,
+          false,
+        );
+      }
+
+      async function loadEliminados() {
+        const res = await fetch(`${API}/api/tickets/eliminados`, {
+          headers: headers(),
+        });
+
+        const data = await res.json();
+        const tickets = data.data || [];
+
+        const rows = tickets
+          .map(
+            (t) => `
+    <tr>
+      <td class="font-mono text-xs font-bold" style="color:var(--gold)">
+        ${t.numeroTicket}
+      </td>
+      <td>${t.incidencia?.titulo || "—"}</td>
+      <td>${t.incidencia?.tipo || "—"}</td>
+      <td><span class="badge badge-${t.prioridad?.toLowerCase()}">${t.prioridad}</span></td>
+      <td><span class="badge badge-${t.estado?.toLowerCase().replace("_", "-")}">${t.estado}</span></td>
+      <td class="text-xs" style="color:rgba(245,240,232,.4)">
+        ${formatDate(t.fechaEliminacion)}
+      </td>
+      <td>
+        <button class="btn-outline text-xs px-3 py-1.5">
+          Restaurar
+        </button>
+      </td>
+    </tr>
+  `,
+          )
+          .join("");
+
+        document.getElementById("tbodyEliminados").innerHTML =
+          rows ||
+          `
+      <tr>
+        <td colspan="7" class="text-center py-8" style="color:rgba(245,240,232,.3)">
+          No hay tickets eliminados
+        </td>
+      </tr>
+    `;
+      }
+
+      async function loadIncidencias() {
+        const res = await fetch(`${API}/api/incidencias`, {
+          headers: headers(),
+        });
+        const data = await res.json();
+        const rows =
+          (data.data || [])
+            .map(
+              (i) => `
+    <tr>
+      <td>#${i.id}</td>
+      <td class="max-w-xs truncate font-medium">${i.titulo}</td>
+      <td>${i.tipo}</td>
+      <td><span class="badge badge-${i.prioridad?.toLowerCase()}">${i.prioridad}</span></td>
+      <td><span class="badge badge-${i.estado?.toLowerCase().replace("_", "-")}">${i.estado}</span></td>
+      <td>${i.usuario?.nombres} ${i.usuario?.apellidos}</td>
+      <td>${i.equipo?.codigo || "—"}</td>
+      <td class="text-xs" style="color:rgba(245,240,232,.4)">${formatDate(i.creadoEn)}</td>
+    </tr>
+  `,
+            )
+            .join("") ||
+          '<tr><td colspan="8" class="text-center py-8" style="color:rgba(245,240,232,.3)">Sin incidencias</td></tr>';
+        document.getElementById("tbodyIncidencias").innerHTML = rows;
+      }
+
+      async function loadEquipos() {
+        const res = await fetch(`${API}/api/equipos`, { headers: headers() });
+        const data = await res.json();
+        const cards =
+          (data.data || [])
+            .map((e) => {
+              const color =
+                e.estado === "OPERATIVO"
+                  ? "#58d68d"
+                  : e.estado === "EN_REPARACION"
+                    ? "#f39c12"
+                    : "#888";
+              return `
+      <div class="stat-card">
+        <div class="flex items-start justify-between mb-3">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest" style="color:var(--gold)">${e.codigo}</p>
+            <h4 class="font-syne font-bold text-sm mt-1" style="color:var(--cream)">${e.nombre}</h4>
+          </div>
+          <span class="badge" style="color:${color};background:${color}22;border:1px solid ${color}44">${e.estado}</span>
+        </div>
+        <div class="text-xs space-y-1" style="color:rgba(245,240,232,.5)">
+          <div>🏷️ ${e.tipo} — ${e.marca || ""} ${e.modelo || ""}</div>
+          <div>📍 ${e.area || "—"} · ${e.ubicacion || "—"}</div>
+          <div>🔢 S/N: ${e.numeroSerie || "—"}</div>
+        </div>
+      </div>
+    `;
+            })
+            .join("") ||
+          '<div class="stat-card text-center py-8" style="color:rgba(245,240,232,.3)">Sin equipos registrados</div>';
+        document.getElementById("gridEquipos").innerHTML = cards;
+      }
+
+      async function loadRepuestos() {
+        const res = await fetch(`${API}/api/repuestos`, { headers: headers() });
+        const data = await res.json();
+        const rows =
+          (data.data || [])
+            .map((r) => {
+              const alerta = r.stock <= r.stockMinimo;
+              return `
+      <tr>
+        <td class="font-mono text-xs" style="color:var(--gold)">${r.codigo}</td>
+        <td class="font-medium">${r.nombre}</td>
+        <td>
+          <span class="font-bold text-lg" style="color:${alerta ? "#f1948a" : "#58d68d"}">${r.stock}</span>
+          ${alerta ? '<span class="text-xs ml-1" style="color:#f1948a">⚠️ bajo</span>' : ""}
+        </td>
+        <td style="color:rgba(245,240,232,.5)">${r.stockMinimo}</td>
+        <td>${r.unidad}</td>
+        <td><span class="badge ${r.estado === "ACTIVO" ? "badge-resuelto" : "badge-cerrado"}">${r.estado}</span></td>
+        <td>
+          <button class="btn-outline text-xs px-3 py-1.5"
+            onclick="ajustarStock(${r.id}, '${r.nombre}')">Ajustar Stock</button>
+        </td>
+      </tr>
+    `;
+            })
+            .join("") ||
+          '<tr><td colspan="7" class="text-center py-8" style="color:rgba(245,240,232,.3)">Sin repuestos</td></tr>';
+        document.getElementById("tbodyRepuestos").innerHTML = rows;
+      }
+
+      async function loadUsuarios() {
+        const res = await fetch(`${API}/api/usuarios`, { headers: headers() });
+        const data = await res.json();
+        const rows =
+          (data.data || [])
+            .map(
+              (u) => `
+    <tr>
+      <td>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0"
+               style="background:linear-gradient(135deg,#c8a84b55,#8a602055);color:#c8a84b">
+            ${u.nombres?.substring(0, 1)}${u.apellidos?.substring(0, 1)}
+          </div>
+          <span class="font-medium">${u.nombres} ${u.apellidos}</span>
+        </div>
+      </td>
+      <td class="text-xs" style="color:rgba(245,240,232,.55)">${u.email}</td>
+      <td>${u.area || "—"}</td>
+      <td>${u.cargo || "—"}</td>
+      <td><span class="badge badge-asignado">${u.rol?.nombre}</span></td>
+      <td><span class="badge ${u.activo ? "badge-resuelto" : "badge-cerrado"}">${u.activo ? "ACTIVO" : "INACTIVO"}</span></td>
+    </tr>
+  `,
+            )
+            .join("") ||
+          '<tr><td colspan="6" class="text-center py-8">Sin usuarios</td></tr>';
+        document.getElementById("tbodyUsuarios").innerHTML = rows;
+      }
+
+      // ---- HELPERS ----
+
+      function renderTicketRows(tickets, mini) {
+        if (!tickets.length)
+          return `<tr><td colspan="${mini ? 6 : 8}" class="text-center py-8" style="color:rgba(245,240,232,.3)">Sin tickets</td></tr>`;
+        return tickets
+          .map((t) => {
+            const canAsignar =
+              ["PENDIENTE"].includes(t.estado) &&
+              ["ADMIN", "COORDINADOR"].includes(rol());
+            const canIniciar =
+              ["ASIGNADO"].includes(t.estado) && ["TECNICO"].includes(rol());
+            const canCerrar = ["EN_PROCESO", "ASIGNADO"].includes(t.estado);
+            const cols = mini
+              ? ""
+              : `
+      <td>${t.incidencia?.tipo || "—"}</td>
+      <td>${t.tecnico?.usuario?.nombres ? t.tecnico.usuario.nombres + " " + t.tecnico.usuario.apellidos : '<span style="color:rgba(245,240,232,.3)">Sin asignar</span>'}</td>
+    `;
+            return `
+      <tr>
+        <td class="font-mono text-xs font-bold" style="color:var(--gold)">${t.numeroTicket}</td>
+        <td class="max-w-xs truncate">${t.incidencia?.titulo || "—"}</td>
+        ${cols}
+        <td><span class="badge badge-${t.prioridad?.toLowerCase()}">${t.prioridad}</span></td>
+        <td><span class="badge badge-${t.estado?.toLowerCase().replace("_", "-").replace("_", "-")}">${t.estado}</span></td>
+        <td class="text-xs" style="color:rgba(245,240,232,.4)">${formatDate(t.creadoEn)}</td>
+        <td>
+          <div class="flex gap-2">
+            ${canAsignar ? `<button class="btn-outline text-xs px-3 py-1.5" onclick="abrirAsignar(${t.id},'${t.numeroTicket}','${t.incidencia?.titulo}')">Asignar</button>` : ""}
+            ${canIniciar ? `<button class="btn-gold text-xs px-3 py-1.5" onclick="iniciarAtencion(${t.id})">Iniciar</button>` : ""}
+            ${canCerrar ? `<button class="btn-outline text-xs px-3 py-1.5" onclick="abrirCerrar(${t.id})">Cerrar</button>` : ""}
+            <button class="text-xs px-3 py-1.5 rounded-lg hover:bg-white/5 transition-colors"
+                    style="border:1px solid rgba(245,240,232,.1);color:rgba(245,240,232,.5)"
+                    onclick="verHistorial(${t.id})">Hist.</button>
+            <button class="btn-outline text-xs px-3 py-1.5"
+          onclick="abrirEditarTicket(${t.id})">
+          Editar
+          </button>
+            <button class="btn-outline text-xs px-3 py-1.5"
+            onclick="eliminarTicket(${t.id})">
+            Eliminar
+          </button>
+          </div>
+        </td>
+      </tr>
+    `;
+          })
+          .join("");
+      }
+
+      function formatDate(dt) {
+        if (!dt) return "—";
+        return new Date(dt).toLocaleDateString("es-PE", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        });
+      }
+
+      // ---- ACCIONES ----
+
+      let _ticketAsignarId = null;
+      async function abrirAsignar(ticketId, numero, titulo) {
+        _ticketAsignarId = ticketId;
+        document.getElementById("asignarTicketInfo").textContent =
+          `${numero} — ${titulo}`;
+        // load technicians
+        const res = await fetch(`${API}/api/usuarios/tecnicos`, {
+          headers: headers(),
+        });
+        const data = await res.json();
+        const opts = (data.data || [])
+          .map(
+            (t) =>
+              `<option value="${t.id}">${t.usuario.nombres} ${t.usuario.apellidos} (${t.especialidad || "General"}) — ${t.ticketsActivos} activos</option>`,
+          )
+          .join("");
+        document.getElementById("selectTecnico").innerHTML =
+          '<option value="">-- Seleccionar técnico --</option>' + opts;
+        openModal("modalAsignar");
+      }
+
+      async function confirmarAsignacion() {
+        const tecnicoId = document.getElementById("selectTecnico").value;
+        if (!tecnicoId) {
+          alert("Selecciona un técnico");
+          return;
+        }
+        const res = await fetch(
+          `${API}/api/tickets/${_ticketAsignarId}/asignar`,
+          {
+            method: "PUT",
+            headers: headers(),
+            body: JSON.stringify({
+              tecnicoId: parseInt(tecnicoId),
+              coordinadorId: parseInt(usuarioId()),
+            }),
+          },
+        );
+        const data = await res.json();
+        if (data.success) {
+          closeModal("modalAsignar");
+          loadTickets();
+          loadDashboard();
+        } else alert(data.message);
+      }
+
+      let _ticketCerrarId = null;
+      function abrirCerrar(ticketId) {
+        _ticketCerrarId = ticketId;
+        document.getElementById("inputSolucion").value = "";
+        document.getElementById("inputObservaciones").value = "";
+        openModal("modalCerrar");
+      }
+
+      async function confirmarCierre() {
+        const solucion = document.getElementById("inputSolucion").value;
+        const observaciones =
+          document.getElementById("inputObservaciones").value;
+        if (!solucion.trim()) {
+          alert("Describe la solución aplicada");
+          return;
+        }
+        const res = await fetch(
+          `${API}/api/tickets/${_ticketCerrarId}/cerrar`,
+          {
+            method: "PUT",
+            headers: headers(),
+            body: JSON.stringify({
+              solucion,
+              observaciones,
+              usuarioId: parseInt(usuarioId()),
+            }),
+          },
+        );
+        const data = await res.json();
+        if (data.success) {
+          closeModal("modalCerrar");
+          loadTickets();
+          loadDashboard();
+        } else alert(data.message);
+      }
+
+      async function iniciarAtencion(ticketId) {
+        if (!confirm("¿Confirmas iniciar la atención de este ticket?")) return;
+        const res = await fetch(`${API}/api/tickets/${ticketId}/iniciar`, {
+          method: "PUT",
+          headers: headers(),
+          body: JSON.stringify({ tecnicoId: parseInt(usuarioId()) }),
+        });
+        const data = await res.json();
+        if (data.success) {
+          loadTickets();
+          loadDashboard();
+        } else alert(data.message);
+      }
+
+      async function verHistorial(ticketId) {
+        const res = await fetch(`${API}/api/tickets/${ticketId}/historial`, {
+          headers: headers(),
+        });
+        const data = await res.json();
+        const rows =
+          (data.data || [])
+            .map(
+              (h) => `
+    <div class="flex gap-4 p-4 rounded-xl" style="background:rgba(200,168,75,.04);border:1px solid rgba(200,168,75,.08)">
+      <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold"
+           style="background:rgba(200,168,75,.15);color:var(--gold)">
+        ${h.accion?.substring(0, 2)}
+      </div>
+      <div class="flex-1">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wide" style="color:var(--gold)">${h.accion}</span>
+          <span class="text-xs" style="color:rgba(245,240,232,.3)">${formatDate(h.creadoEn)}</span>
+        </div>
+        <p class="text-sm mt-1" style="color:rgba(245,240,232,.7)">${h.descripcion || ""}</p>
+        ${h.estadoAnterior ? `<p class="text-xs mt-1" style="color:rgba(245,240,232,.3)">${h.estadoAnterior} → ${h.estadoNuevo}</p>` : ""}
+        <p class="text-xs mt-1" style="color:rgba(245,240,232,.35)">Por: ${h.usuario?.nombres} ${h.usuario?.apellidos}</p>
+      </div>
+    </div>
+  `,
+            )
+            .join("") ||
+          '<p class="text-center py-4" style="color:rgba(245,240,232,.3)">Sin historial</p>';
+        document.getElementById("historialContent").innerHTML = rows;
+        openModal("modalHistorial");
+      }
+      async function abrirEditarTicket(ticketId) {
+        const res = await fetch(`${API}/api/tickets/${ticketId}`, {
+          headers: headers(),
+        });
+
+        const data = await res.json();
+        const t = data.data;
+
+        document.getElementById("editTicketId").value = t.id;
+        document.getElementById("editPrioridad").value = t.prioridad;
+        document.getElementById("editEstado").value = t.estado;
+        document.getElementById("editObservaciones").value =
+          t.observaciones || "";
+        document.getElementById("editTitulo").value =
+          t.incidencia?.titulo || "";
+
+        document.getElementById("editDescripcion").value =
+          t.incidencia?.descripcion || "";
+
+        document.getElementById("editTipo").value =
+          t.incidencia?.tipo || "OTRO";
+
+        openModal("modalEditarTicket");
+      }
+
+      async function guardarEdicionTicket() {
+        const id = document.getElementById("editTicketId").value;
+
+        const body = {
+          titulo: document.getElementById("editTitulo").value,
+          descripcion: document.getElementById("editDescripcion").value,
+          tipo: document.getElementById("editTipo").value,
+          prioridad: document.getElementById("editPrioridad").value,
+          estado: document.getElementById("editEstado").value,
+          observaciones: document.getElementById("editObservaciones").value,
+        };
+
+        try {
+          const res = await fetch(`${API}/api/tickets/${id}/editar`, {
+            method: "PUT",
+            headers: headers(),
+            body: JSON.stringify(body),
+          });
+
+          const data = await res.json();
+
+          console.log(data);
+
+          if (data.success) {
+            alert("Ticket actualizado correctamente");
+            closeModal("modalEditarTicket");
+            loadTickets();
+            loadDashboard();
+          } else {
+            alert(data.message || "Error al editar ticket");
+          }
+        } catch (error) {
+          console.error("ERROR AL EDITAR:", error);
+          alert("Error en la función editar. Revisa la consola F12.");
+        }
+      }
+      async function eliminarTicket(ticketId) {
+        if (!confirm("¿Está seguro de eliminar este ticket?")) {
+          return;
+        }
+
+        try {
+          const response = await fetch(`${API}/api/tickets/${ticketId}`, {
+            method: "DELETE",
+            headers: headers(),
+          });
+
+          const data = await response.json();
+
+          if (data.success) {
+            alert("Ticket eliminado correctamente");
+            loadTickets();
+            loadDashboard();
+          } else {
+            alert(data.message || "No se pudo eliminar");
+          }
+        } catch (error) {
+          console.error(error);
+          alert("Error al eliminar ticket");
+        }
+      }
+
+      // Nuevo ticket form
+      document
+        .getElementById("formNuevoTicket")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const f = new FormData(e.target);
+          const body = {
+            titulo: f.get("titulo"),
+            descripcion: f.get("descripcion"),
+            tipo: f.get("tipo"),
+            prioridad: f.get("prioridad"),
+            usuarioId: parseInt(usuarioId()),
+            equipoId: f.get("equipoId") ? parseInt(f.get("equipoId")) : null,
+          };
+          const res = await fetch(`${API}/api/tickets/incidencia`, {
+            method: "POST",
+            headers: headers(),
+            body: JSON.stringify(body),
+          });
+          const data = await res.json();
+          if (data.success) {
+            closeModal("modalNuevoTicket");
+            e.target.reset();
+            showSection("tickets");
+          } else alert(data.message);
+        });
+
+      // Tab filter for tickets
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll(".tab-btn")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          loadTickets(btn.dataset.estado);
+        });
+      });
+
+      async function ajustarStock(id, nombre) {
+        const cantidad = parseInt(
+          prompt(
+            `Ajuste de stock para "${nombre}"\nIngrese cantidad (positivo = entrada, negativo = salida):`,
+          ),
+        );
+        if (isNaN(cantidad)) return;
+        const res = await fetch(`${API}/api/repuestos/${id}/stock`, {
+          method: "PUT",
+          headers: headers(),
+          body: JSON.stringify({ cantidad }),
+        });
+        const data = await res.json();
+        if (data.success) loadRepuestos();
+        else alert(data.message);
+      }
+
+      // Load equipos for select
+      async function loadEquiposSelect() {
+        const res = await fetch(`${API}/api/equipos`, { headers: headers() });
+        const data = await res.json();
+        const opts = (data.data || [])
+          .map(
+            (e) => `<option value="${e.id}">${e.codigo} — ${e.nombre}</option>`,
+          )
+          .join("");
+        document.getElementById("selectEquipo").innerHTML =
+          '<option value="">-- Sin equipo específico --</option>' + opts;
+      }
+
+      function logout() {
+        localStorage.clear();
+        window.location.href = "/";
+      }
+
+      // Init
+      loadDashboard();
+      loadEquiposSelect();
+    </script>
+  </body>
+</html>
