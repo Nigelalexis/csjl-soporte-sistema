@@ -580,7 +580,9 @@
     </header>
 
     <!-- MAIN CONTENT -->
+
     <main class="main pt-14 md:pt-0">
+
       <!-- ============ DASHBOARD ============ -->
       <section id="sec-dashboard" class="fade-in">
         <div class="flex items-center justify-between mb-8">
@@ -613,6 +615,7 @@
         </div>
 
         <!-- Recientes -->
+
         <div class="panel">
           <div class="panel-header">
             <h3 class="font-syne font-bold" style="color: var(--cream)">
@@ -651,6 +654,7 @@
       </section>
 
       <!-- ============ TICKETS ============ -->
+
       <section id="sec-tickets" class="fade-in hidden">
         <div class="flex items-center justify-between mb-8">
           <h2 class="font-syne text-2xl font-bold" style="color: var(--cream)">
@@ -661,6 +665,7 @@
           </button>
         </div>
         <!-- Filtros -->
+
         <div class="flex flex-wrap gap-2 mb-6">
           <button class="tab-btn active" data-estado="">Todos</button>
           <button class="tab-btn" data-estado="PENDIENTE">Pendientes</button>
@@ -700,6 +705,7 @@
       </section>
 
       <!-- TICKETS ELIMINADOS -->
+
       <section id="sec-eliminados" class="fade-in hidden">
         <div class="flex items-center justify-between mb-8">
           <h2 class="font-syne text-2xl font-bold" style="color: var(--cream)">
@@ -728,6 +734,7 @@
       </section>
 
       <!-- ============ INCIDENCIAS ============ -->
+
       <section id="sec-incidencias" class="fade-in hidden">
         <div class="flex items-center justify-between mb-8">
           <h2 class="font-syne text-2xl font-bold" style="color: var(--cream)">
@@ -766,6 +773,7 @@
       </section>
 
       <!-- ============ EQUIPOS ============ -->
+
       <section id="sec-equipos" class="fade-in hidden">
         <div class="flex items-center justify-between mb-8">
           <h2 class="font-syne text-2xl font-bold" style="color: var(--cream)">
@@ -789,6 +797,7 @@
       </section>
 
       <!-- ============ REPUESTOS ============ -->
+
       <section id="sec-repuestos" class="fade-in hidden">
         <div class="flex items-center justify-between mb-8">
           <h2 class="font-syne text-2xl font-bold" style="color: var(--cream)">
@@ -829,6 +838,7 @@
       </section>
 
       <!-- ============ USUARIOS ============ -->
+
       <section id="sec-usuarios" class="fade-in hidden">
         <div class="flex items-center justify-between mb-8">
           <h2 class="font-syne text-2xl font-bold" style="color: var(--cream)">
@@ -871,6 +881,7 @@
     <!-- ============ MODALES ============ -->
 
     <!-- Nuevo Ticket -->
+
     <div class="modal-backdrop hidden" id="modalNuevoTicket">
       <div class="modal">
         <div class="flex items-center justify-between mb-6">
@@ -945,93 +956,10 @@
       </div>
     </div>
 
-    <!-- Editar Ticket -->
-
-    <div class="modal-backdrop hidden" id="modalEditarTicket">
-      <div class="modal">
-        <div class="flex items-center justify-between mb-6">
-          <h3 class="font-syne font-bold text-xl" style="color: var(--cream)">
-            Editar Ticket
-          </h3>
-          <button
-            onclick="closeModal('modalEditarTicket')"
-            style="color: rgba(245, 240, 232, 0.4)"
-          >
-            ✕
-          </button>
-        </div>
-
-        <input type="hidden" id="editTicketId" />
-
-        <div class="space-y-4">
-          <!-- NUEVOS CAMPOS -->
-          <div>
-            <label class="form-label">Título</label>
-            <input type="text" id="editTitulo" class="form-input" />
-          </div>
-
-          <div>
-            <label class="form-label">Descripción</label>
-            <textarea id="editDescripcion" class="form-textarea"></textarea>
-          </div>
-
-          <div>
-            <label class="form-label">Tipo</label>
-            <select id="editTipo" class="form-select">
-              <option value="HARDWARE">Hardware</option>
-              <option value="SOFTWARE">Software</option>
-              <option value="RED">Red</option>
-              <option value="OTRO">Otro</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="form-label">Prioridad</label>
-            <select id="editPrioridad" class="form-select">
-              <option value="BAJA">Baja</option>
-              <option value="MEDIA">Media</option>
-              <option value="ALTA">Alta</option>
-              <option value="CRITICA">Crítica</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="form-label">Estado</label>
-            <select id="editEstado" class="form-select">
-              <option value="PENDIENTE">Pendiente</option>
-              <option value="ASIGNADO">Asignado</option>
-              <option value="EN_PROCESO">En proceso</option>
-              <option value="RESUELTO">Resuelto</option>
-              <option value="CERRADO">Cerrado</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="form-label">Observaciones</label>
-            <textarea id="editObservaciones" class="form-textarea"></textarea>
-          </div>
-
-          <div class="flex gap-3 pt-2">
-            <button
-              class="btn-outline flex-1"
-              type="button"
-              onclick="closeModal('modalEditarTicket')"
-            >
-              Cancelar
-            </button>
-            <button
-              class="btn-gold flex-1"
-              type="button"
-              onclick="guardarEdicionTicket()"
-            >
-              Guardar Cambios
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
+ <!-- //... -->
 
     <!-- Asignar Técnico -->
+
     <div class="modal-backdrop hidden" id="modalAsignar">
       <div class="modal">
         <div class="flex items-center justify-between mb-6">
@@ -1081,6 +1009,7 @@
     </div>
 
     <!-- Cerrar Ticket -->
+
     <div class="modal-backdrop hidden" id="modalCerrar">
       <div class="modal">
         <div class="flex items-center justify-between mb-6">
@@ -1128,6 +1057,7 @@
     </div>
 
     <!-- Historial Ticket -->
+
     <div class="modal-backdrop hidden" id="modalHistorial">
       <div class="modal" style="max-width: 580px">
         <div class="flex items-center justify-between mb-6">
@@ -1180,9 +1110,11 @@
       });
 
       // Auth guard
+
       if (!token()) window.location.href = "/";
 
       // Init user info
+
       document.getElementById("userName").textContent =
         localStorage.getItem("nombreCompleto") || "--";
       document.getElementById("userRol").textContent = rol() || "--";
@@ -1195,6 +1127,7 @@
         `Bienvenido, ${localStorage.getItem("nombreCompleto")}`;
 
       // Section management
+
       function showSection(name) {
         document
           .querySelectorAll("section[id^=sec-]")
@@ -1218,6 +1151,7 @@
       }
 
       // Modal helpers
+
       function openModal(id) {
         document.getElementById(id).classList.remove("hidden");
       }
@@ -1282,6 +1216,7 @@
           .join("");
 
         // Recent tickets
+
         const tr = await fetch(`${API}/api/tickets`, { headers: headers() });
         const td = await tr.json();
         const tickets = (td.data || []).slice(0, 8);
@@ -1467,55 +1402,7 @@
       }
 
       // ---- HELPERS ----
-
-      function renderTicketRows(tickets, mini) {
-        if (!tickets.length)
-          return `<tr><td colspan="${mini ? 6 : 8}" class="text-center py-8" style="color:rgba(245,240,232,.3)">Sin tickets</td></tr>`;
-        return tickets
-          .map((t) => {
-            const canAsignar =
-              ["PENDIENTE"].includes(t.estado) &&
-              ["ADMIN", "COORDINADOR"].includes(rol());
-            const canIniciar =
-              ["ASIGNADO"].includes(t.estado) && ["TECNICO"].includes(rol());
-            const canCerrar = ["EN_PROCESO", "ASIGNADO"].includes(t.estado);
-            const cols = mini
-              ? ""
-              : `
-      <td>${t.incidencia?.tipo || "—"}</td>
-      <td>${t.tecnico?.usuario?.nombres ? t.tecnico.usuario.nombres + " " + t.tecnico.usuario.apellidos : '<span style="color:rgba(245,240,232,.3)">Sin asignar</span>'}</td>
-    `;
-            return `
-      <tr>
-        <td class="font-mono text-xs font-bold" style="color:var(--gold)">${t.numeroTicket}</td>
-        <td class="max-w-xs truncate">${t.incidencia?.titulo || "—"}</td>
-        ${cols}
-        <td><span class="badge badge-${t.prioridad?.toLowerCase()}">${t.prioridad}</span></td>
-        <td><span class="badge badge-${t.estado?.toLowerCase().replace("_", "-").replace("_", "-")}">${t.estado}</span></td>
-        <td class="text-xs" style="color:rgba(245,240,232,.4)">${formatDate(t.creadoEn)}</td>
-        <td>
-          <div class="flex gap-2">
-            ${canAsignar ? `<button class="btn-outline text-xs px-3 py-1.5" onclick="abrirAsignar(${t.id},'${t.numeroTicket}','${t.incidencia?.titulo}')">Asignar</button>` : ""}
-            ${canIniciar ? `<button class="btn-gold text-xs px-3 py-1.5" onclick="iniciarAtencion(${t.id})">Iniciar</button>` : ""}
-            ${canCerrar ? `<button class="btn-outline text-xs px-3 py-1.5" onclick="abrirCerrar(${t.id})">Cerrar</button>` : ""}
-            <button class="text-xs px-3 py-1.5 rounded-lg hover:bg-white/5 transition-colors"
-                    style="border:1px solid rgba(245,240,232,.1);color:rgba(245,240,232,.5)"
-                    onclick="verHistorial(${t.id})">Hist.</button>
-            <button class="btn-outline text-xs px-3 py-1.5"
-          onclick="abrirEditarTicket(${t.id})">
-          Editar
-          </button>
-            <button class="btn-outline text-xs px-3 py-1.5"
-            onclick="eliminarTicket(${t.id})">
-            Eliminar
-          </button>
-          </div>
-        </td>
-      </tr>
-    `;
-          })
-          .join("");
-      }
+      //.........................................
 
       function formatDate(dt) {
         if (!dt) return "—";
@@ -1533,7 +1420,9 @@
         _ticketAsignarId = ticketId;
         document.getElementById("asignarTicketInfo").textContent =
           `${numero} — ${titulo}`;
+
         // load technicians
+
         const res = await fetch(`${API}/api/usuarios/tecnicos`, {
           headers: headers(),
         });
@@ -1743,6 +1632,7 @@
       }
 
       // Nuevo ticket form
+
       document
         .getElementById("formNuevoTicket")
         .addEventListener("submit", async (e) => {
@@ -1770,6 +1660,7 @@
         });
 
       // Tab filter for tickets
+
       document.querySelectorAll(".tab-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           document
@@ -1798,6 +1689,7 @@
       }
 
       // Load equipos for select
+
       async function loadEquiposSelect() {
         const res = await fetch(`${API}/api/equipos`, { headers: headers() });
         const data = await res.json();

@@ -1,249 +1,409 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CSJL – Sistema de Soporte Tecnológico</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    :root {
-      --navy: #0d1b2a;
-      --navy-mid: #1b2d42;
-      --gold: #c8a84b;
-      --gold-light: #e8cc7a;
-      --cream: #f5f0e8;
-      --red-alert: #c0392b;
-    }
-    * { font-family: 'DM Sans', sans-serif; }
-    h1,h2,h3,h4,.font-syne { font-family: 'Syne', sans-serif; }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSJL – Sistema de Soporte Tecnológico</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --navy: #0d1b2a;
+        --navy-mid: #1b2d42;
+        --gold: #c8a84b;
+        --gold-light: #e8cc7a;
+        --cream: #f5f0e8;
+        --red-alert: #c0392b;
+      }
+      * {
+        font-family: "DM Sans", sans-serif;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      .font-syne {
+        font-family: "Syne", sans-serif;
+      }
 
-    body {
-      background: var(--navy);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
-    }
+      body {
+        background: var(--navy);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        position: relative;
+      }
 
-    /* Animated background pattern */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(ellipse at 20% 50%, rgba(200,168,75,0.08) 0%, transparent 60%),
-        radial-gradient(ellipse at 80% 20%, rgba(200,168,75,0.05) 0%, transparent 50%),
-        repeating-linear-gradient(
-          45deg,
-          transparent,
-          transparent 60px,
-          rgba(200,168,75,0.02) 60px,
-          rgba(200,168,75,0.02) 61px
+      /* Animated background pattern */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse at 20% 50%,
+            rgba(200, 168, 75, 0.08) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse at 80% 20%,
+            rgba(200, 168, 75, 0.05) 0%,
+            transparent 50%
+          ),
+          repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 60px,
+            rgba(200, 168, 75, 0.02) 60px,
+            rgba(200, 168, 75, 0.02) 61px
+          );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .login-card {
+        background: rgba(27, 45, 66, 0.95);
+        border: 1px solid rgba(200, 168, 75, 0.25);
+        backdrop-filter: blur(20px);
+        box-shadow:
+          0 0 60px rgba(200, 168, 75, 0.08),
+          0 40px 80px rgba(0, 0, 0, 0.5);
+      }
+
+      .input-field {
+        background: rgba(13, 27, 42, 0.7);
+        border: 1px solid rgba(200, 168, 75, 0.2);
+        color: var(--cream);
+        transition: all 0.25s;
+      }
+      .input-field:focus {
+        outline: none;
+        border-color: var(--gold);
+        box-shadow: 0 0 0 3px rgba(200, 168, 75, 0.15);
+        background: rgba(13, 27, 42, 0.9);
+      }
+      .input-field::placeholder {
+        color: rgba(245, 240, 232, 0.35);
+      }
+
+      .btn-login {
+        background: linear-gradient(135deg, var(--gold) 0%, #a8873a 100%);
+        color: var(--navy);
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        transition: all 0.25s;
+      }
+      .btn-login:hover {
+        background: linear-gradient(
+          135deg,
+          var(--gold-light) 0%,
+          var(--gold) 100%
         );
-      pointer-events: none;
-      z-index: 0;
-    }
+        transform: translateY(-1px);
+        box-shadow: 0 8px 25px rgba(200, 168, 75, 0.35);
+      }
+      .btn-login:active {
+        transform: translateY(0);
+      }
 
-    .login-card {
-      background: rgba(27, 45, 66, 0.95);
-      border: 1px solid rgba(200, 168, 75, 0.25);
-      backdrop-filter: blur(20px);
-      box-shadow:
-        0 0 60px rgba(200, 168, 75, 0.08),
-        0 40px 80px rgba(0,0,0,0.5);
-    }
+      .escudo-badge {
+        width: 72px;
+        height: 72px;
+        background: linear-gradient(135deg, var(--gold) 0%, #8a6020 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 30px rgba(200, 168, 75, 0.4);
+      }
 
-    .input-field {
-      background: rgba(13, 27, 42, 0.7);
-      border: 1px solid rgba(200, 168, 75, 0.2);
-      color: var(--cream);
-      transition: all 0.25s;
-    }
-    .input-field:focus {
-      outline: none;
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(200, 168, 75, 0.15);
-      background: rgba(13, 27, 42, 0.9);
-    }
-    .input-field::placeholder { color: rgba(245,240,232,0.35); }
+      .alert-error {
+        background: rgba(192, 57, 43, 0.15);
+        border: 1px solid rgba(192, 57, 43, 0.4);
+        color: #f1948a;
+      }
 
-    .btn-login {
-      background: linear-gradient(135deg, var(--gold) 0%, #a8873a 100%);
-      color: var(--navy);
-      font-family: 'Syne', sans-serif;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      transition: all 0.25s;
-    }
-    .btn-login:hover {
-      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
-      transform: translateY(-1px);
-      box-shadow: 0 8px 25px rgba(200, 168, 75, 0.35);
-    }
-    .btn-login:active { transform: translateY(0); }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .login-card {
+        animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+    </style>
+  </head>
 
-    .escudo-badge {
-      width: 72px;
-      height: 72px;
-      background: linear-gradient(135deg, var(--gold) 0%, #8a6020 100%);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 30px rgba(200,168,75,0.4);
-    }
+  <!-- registro login -->
 
-    .alert-error {
-      background: rgba(192, 57, 43, 0.15);
-      border: 1px solid rgba(192, 57, 43, 0.4);
-      color: #f1948a;
-    }
-
-    @keyframes fadeUp {
-      from { opacity:0; transform: translateY(30px); }
-      to   { opacity:1; transform: translateY(0); }
-    }
-    .login-card { animation: fadeUp 0.6s cubic-bezier(.16,1,.3,1) both; }
-  </style>
-</head>
-<body>
-  <div class="relative z-10 w-full max-w-md mx-4">
-    <!-- Card principal -->
-    <div class="login-card rounded-2xl p-10">
-
-      <!-- Header -->
-      <div class="flex flex-col items-center mb-10 gap-4">
-        <div class="escudo-badge">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none"
-               viewBox="0 0 24 24" stroke="#0d1b2a" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round"
-              d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/>
-            <path stroke-linecap="round" stroke-linejoin="round"
-              d="M9 12l2 2 4-4"/>
-          </svg>
+  <body>
+    <div class="relative z-10 w-full max-w-md mx-4">
+      <!-- Card principal -->
+      <div class="login-card rounded-2xl p-10">
+        <!-- Header -->
+        <div class="flex flex-col items-center mb-10 gap-4">
+          <div class="escudo-badge">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-8 h-8"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="#0d1b2a"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"
+              />
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 12l2 2 4-4"
+              />
+            </svg>
+          </div>
+          <div class="text-center">
+            <p
+              class="text-xs font-semibold tracking-widest uppercase"
+              style="color: var(--gold); letter-spacing: 0.2em"
+            >
+              Poder Judicial del Perú
+            </p>
+            <h1
+              class="font-syne text-2xl font-bold mt-1"
+              style="color: var(--cream)"
+            >
+              Soporte Tecnológico
+            </h1>
+            <p class="text-sm mt-1" style="color: rgba(245, 240, 232, 0.5)">
+              Corte Superior de Justicia de Lima
+            </p>
+          </div>
         </div>
-        <div class="text-center">
-          <p class="text-xs font-semibold tracking-widest uppercase"
-             style="color: var(--gold); letter-spacing:.2em;">Poder Judicial del Perú</p>
-          <h1 class="font-syne text-2xl font-bold mt-1" style="color:var(--cream)">
-            Soporte Tecnológico
-          </h1>
-          <p class="text-sm mt-1" style="color:rgba(245,240,232,.5)">
-            Corte Superior de Justicia de Lima
+
+        <!-- Alerta error -->
+        <div
+          id="errorAlert"
+          class="alert-error rounded-lg px-4 py-3 mb-6 text-sm hidden"
+        >
+          <span id="errorMsg">Credenciales inválidas</span>
+        </div>
+
+        <!-- Formulario -->
+        <form id="loginForm" class="space-y-5">
+          <div>
+            <label
+              class="block text-xs font-semibold uppercase tracking-widest mb-2"
+              style="color: rgba(200, 168, 75, 0.8)"
+              >Correo institucional</label
+            >
+            <input
+              type="email"
+              id="email"
+              autocomplete="email"
+              class="input-field w-full rounded-xl px-4 py-3 text-sm"
+              placeholder="usuario@csjl.gob.pe"
+              value="coordinador@csjl.gob.pe"
+              required
+            />
+          </div>
+          <div class="mt-4">
+            <div>
+              <label
+                class="block text-xs font-semibold uppercase tracking-widest mb-2"
+                style="color: rgba(200, 168, 75, 0.8)"
+                >Contraseña</label
+              >
+
+              <div style="position: relative">
+                <input
+                  type="password"
+                  id="password"
+                  class="input-field w-full rounded-xl px-4 py-3 text-sm"
+                  placeholder="••••••••"
+                  value="password"
+                  required
+                  style="padding-right: 45px"
+                />
+
+                <span
+                  onclick="togglePassword()"
+                  style="
+                    position: absolute;
+                    right: 15px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    cursor: pointer;
+                    color: #c8a84b;
+                    font-size: 18px;
+                  "
+                >
+                  👁
+                </span>
+              </div>
+            </div>
+
+            <p style="font-size: 12px; color: #c8a84b; margin-top: 6px">
+              La contraseña debe tener mínimo 8 caracteres, una mayúscula, un
+              número y un carácter especial.
+            </p>
+          </div>
+
+          <button
+            type="submit"
+            class="btn-login w-full rounded-xl py-3.5 text-sm mt-2"
+          >
+            INGRESAR AL SISTEMA
+          </button>
+        </form>
+
+        <!-- Demo accounts hint -->
+
+        <div
+          class="mt-8 pt-6 border-t"
+          style="border-color: rgba(200, 168, 75, 0.1)"
+        >
+          <p
+            class="text-xs text-center mb-3"
+            style="color: rgba(245, 240, 232, 0.3)"
+          >
+            Cuentas de demostración:
           </p>
+          <div
+            class="grid grid-cols-2 gap-2 text-xs"
+            style="color: rgba(245, 240, 232, 0.45)"
+          >
+            <button
+              onclick="setDemo('admin@csjl.gob.pe')"
+              class="text-left px-3 py-2 rounded-lg hover:bg-white/5 transition-colors"
+            >
+              🔧 admin@csjl.gob.pe
+            </button>
+            <button
+              onclick="setDemo('coordinador@csjl.gob.pe')"
+              class="text-left px-3 py-2 rounded-lg hover:bg-white/5 transition-colors"
+            >
+              📋 coordinador@csjl
+            </button>
+            <button
+              onclick="setDemo('marco.torres@csjl.gob.pe')"
+              class="text-left px-3 py-2 rounded-lg hover:bg-white/5 transition-colors"
+            >
+              🛠️ marco.torres@csjl
+            </button>
+            <button
+              onclick="setDemo('elena.vargas@csjl.gob.pe')"
+              class="text-left px-3 py-2 rounded-lg hover:bg-white/5 transition-colors"
+            >
+              👤 elena.vargas@csjl
+            </button>
+          </div>
+          <div class="mt-4 text-center">
+            <a
+              href="/pages/registro.html"
+              class="inline-block px-4 py-2 rounded-lg border transition-all duration-300"
+              style="
+                color: var(--gold);
+                border-color: rgba(200, 168, 75, 0.4);
+                background: rgba(200, 168, 75, 0.05);
+              "
+              onmouseover="this.style.background = 'rgba(200,168,75,.15)'"
+              onmouseout="this.style.background = 'rgba(200,168,75,.05)'"
+            >
+              ¿No tienes cuenta? Regístrate aquí
+            </a>
+          </div>
+          <div class="mt-4">
+            <a
+              href="/pages/login-usuario.html"
+              class="block text-center w-full py-3 rounded-xl"
+              style="
+                border-color: rgba(200, 168, 75, 0.4);
+                border: 1px solid rgba(200, 168, 75, 0.4);
+                color: var(--gold);
+                background: rgba(200, 168, 75, 0.05);
+              "
+              onmouseover="this.style.background = 'rgba(200,168,75,.15)'"
+              onmouseout="this.style.background = 'rgba(200,168,75,.05)'"
+            >
+              tengo cuenta de usuario
+            </a>
+          </div>
         </div>
-      </div>
-
-      <!-- Alerta error -->
-      <div id="errorAlert" class="alert-error rounded-lg px-4 py-3 mb-6 text-sm hidden">
-        <span id="errorMsg">Credenciales inválidas</span>
-      </div>
-
-      <!-- Formulario -->
-      <form id="loginForm" class="space-y-5">
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-widest mb-2"
-                 style="color:rgba(200,168,75,.8)">Correo institucional</label>
-          <input type="email" id="email" autocomplete="email"
-                 class="input-field w-full rounded-xl px-4 py-3 text-sm"
-                 placeholder="usuario@csjl.gob.pe"
-                 value="coordinador@csjl.gob.pe" required />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-widest mb-2"
-                 style="color:rgba(200,168,75,.8)">Contraseña</label>
-          <input type="password" id="password"
-                 class="input-field w-full rounded-xl px-4 py-3 text-sm"
-                 placeholder="••••••••"
-                 value="password" required />
-        </div>
-
-        <button type="submit" class="btn-login w-full rounded-xl py-3.5 text-sm mt-2">
-          INGRESAR AL SISTEMA
-        </button>
-      </form>
-
-      <!-- Demo accounts hint -->
-      <div class="mt-8 pt-6 border-t" style="border-color:rgba(200,168,75,.1)">
-        <p class="text-xs text-center mb-3" style="color:rgba(245,240,232,.3)">
-          Cuentas de demostración:
-        </p>
-        <div class="grid grid-cols-2 gap-2 text-xs" style="color:rgba(245,240,232,.45)">
-          <button onclick="setDemo('admin@csjl.gob.pe')"
-                  class="text-left px-3 py-2 rounded-lg hover:bg-white/5 transition-colors">
-            🔧 admin@csjl.gob.pe
-          </button>
-          <button onclick="setDemo('coordinador@csjl.gob.pe')"
-                  class="text-left px-3 py-2 rounded-lg hover:bg-white/5 transition-colors">
-            📋 coordinador@csjl
-          </button>
-          <button onclick="setDemo('marco.torres@csjl.gob.pe')"
-                  class="text-left px-3 py-2 rounded-lg hover:bg-white/5 transition-colors">
-            🛠️ marco.torres@csjl
-          </button>
-          <button onclick="setDemo('elena.vargas@csjl.gob.pe')"
-                  class="text-left px-3 py-2 rounded-lg hover:bg-white/5 transition-colors">
-            👤 elena.vargas@csjl
-          </button>
-        </div>
-        <p class="text-xs text-center mt-2" style="color:rgba(245,240,232,.25)">
-          (Contraseña: password)
-        </p>
       </div>
     </div>
-  </div>
 
-  <script>
-    const API = '';
+    <!-- Enlace para volver al login de usuarios -->
 
-    function setDemo(email) {
-      document.getElementById('email').value = email;
-      document.getElementById('password').value = 'password';
-    }
+    <script>
+      const API = "";
 
-    document.getElementById('loginForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email    = document.getElementById('email').value;
-      const password = document.getElementById('password').value;
-      const btn      = e.target.querySelector('button[type=submit]');
-      const errAlert = document.getElementById('errorAlert');
-      const errMsg   = document.getElementById('errorMsg');
+      function togglePassword() {
+        const passwordInput = document.getElementById("password");
 
-      btn.textContent = 'VERIFICANDO...';
-      btn.disabled    = true;
-      errAlert.classList.add('hidden');
-
-      try {
-        const res = await fetch(`${API}/api/auth/login`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, password })
-        });
-        const data = await res.json();
-
-        if (data.success) {
-          localStorage.setItem('token',          data.data.token);
-          localStorage.setItem('rol',            data.data.rol);
-          localStorage.setItem('usuarioId',      data.data.usuarioId);
-          localStorage.setItem('nombreCompleto', data.data.nombreCompleto);
-          window.location.href = '/pages/dashboard.html';
+        if (passwordInput.type === "password") {
+          passwordInput.type = "text";
         } else {
-          errMsg.textContent = data.message || 'Credenciales inválidas';
-          errAlert.classList.remove('hidden');
+          passwordInput.type = "password";
         }
-      } catch(err) {
-        errMsg.textContent = 'No se pudo conectar al servidor';
-        errAlert.classList.remove('hidden');
-      } finally {
-        btn.textContent = 'INGRESAR AL SISTEMA';
-        btn.disabled    = false;
       }
-    });
-  </script>
-</body>
+
+      function setDemo(email) {
+        document.getElementById("email").value = email;
+        document.getElementById("password").value = "password";
+      }
+
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const email = document.getElementById("email").value;
+          const password = document.getElementById("password").value;
+          const btn = e.target.querySelector("button[type=submit]");
+          const errAlert = document.getElementById("errorAlert");
+          const errMsg = document.getElementById("errorMsg");
+
+         
+          try {
+            const res = await fetch(`${API}/api/auth/login`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ email, password }),
+            });
+            const data = await res.json();
+
+            if (data.success) {
+              localStorage.setItem("token", data.data.token);
+              localStorage.setItem("rol", data.data.rol);
+              localStorage.setItem("usuarioId", data.data.usuarioId);
+              localStorage.setItem("nombreCompleto", data.data.nombreCompleto);
+              window.location.href = "/pages/dashboard.html";
+            } else {
+              errMsg.textContent = data.message || "Credenciales inválidas";
+              errAlert.classList.remove("hidden");
+            }
+          } catch (err) {
+            errMsg.textContent = "No se pudo conectar al servidor";
+            errAlert.classList.remove("hidden");
+          } finally {
+            btn.textContent = "INGRESAR AL SISTEMA";
+            btn.disabled = false;
+          }
+        });
+    </script>
+  </body>
 </html>

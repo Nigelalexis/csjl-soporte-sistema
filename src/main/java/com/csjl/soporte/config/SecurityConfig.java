@@ -55,6 +55,7 @@ public class SecurityConfig {
             .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
             .requestMatchers("/api/auth/**").permitAll()
+            .requestMatchers(HttpMethod.POST, "/api/auth/registro-usuario").permitAll()
             .requestMatchers("/", "/index.html", "/pages/**", "/css/**", "/js/**", "/favicon.ico").permitAll()
             .requestMatchers(HttpMethod.PUT, "/api/tickets/*/editar").authenticated()
             .requestMatchers(HttpMethod.GET, "/api/tickets/eliminados").authenticated()

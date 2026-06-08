@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login Usuario - CSJL</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+:root{
+ --navy:#0d1b2a;
+ --gold:#c8a84b;
+ --cream:#f5f0e8;
+}
+
+body{
+ background:var(--navy);
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+}
+
+.card{
+ width:100%;
+ max-width:450px;
+ background:#1b2d42;
+ border-radius:20px;
+ padding:35px;
+ border:1px solid rgba(200,168,75,.3);
+}
+
+.input{
+ width:100%;
+ padding:12px;
+ border-radius:10px;
+ background:#0d1b2a;
+ color:white;
+ border:1px solid rgba(200,168,75,.2);
+}
+
+.btn{
+ width:100%;
+ padding:14px;
+ border-radius:12px;
+ background:#c8a84b;
+ color:#0d1b2a;
+ font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2 class="text-center text-3xl font-bold text-white mb-2">
+Ingreso de Usuarios
+</h2>
+
+<p class="text-center mb-6 text-gray-400">
+Sistema de Soporte Tecnológico CSJL
+</p>
+
+<form id="loginUsuarioForm">
+
+<div class="mb-4">
+<label class="text-yellow-500 text-sm">Correo</label>
+<input type="email" id="email" class="input" required>
+</div>
+
+<div class="mb-4">
+<label class="text-yellow-500 text-sm">Contraseña</label>
+<input type="password" id="password" class="input" required>
+</div>
+
+<button class="btn" type="submit">
+INGRESAR
+</button>
+
+</form>
+
+<div class="mt-4 text-center">
+<a href="/pages/registro.html" style="color:#c8a84b">
+¿No tienes cuenta? Regístrate
+</a>
+
+</div>
+
+<div class="mt-4 text-center">
+    <a href="/index.html" class="btn-back" style="color:#c8a84b">
+    ← Volver al Login
+  </a>
+</div>
+
+
+
+</div>
+
+<script>
+
+const API="http://localhost:9091";
+
+document.getElementById("loginUsuarioForm")
+.addEventListener("submit",async(e)=>{
+
+e.preventDefault();
+
+const body={
+ email:document.getElementById("email").value,
+ password:document.getElementById("password").value
+};
+
+const res=await fetch(`${API}/api/auth/login`,{
+ method:"POST",
+ headers:{
+  "Content-Type":"application/json"
+ },
+ body:JSON.stringify(body)
+});
+
+const data=await res.json();
+
+if(data.success){
+
+ localStorage.setItem("token",data.data.token);
+ localStorage.setItem("rol",data.data.rol);
+
+ window.location.href="/pages/dashboard.html";
+
+}else{
+
+ alert(data.message);
+
+}
+
+});
+</script>
+
+</body>
+</html>

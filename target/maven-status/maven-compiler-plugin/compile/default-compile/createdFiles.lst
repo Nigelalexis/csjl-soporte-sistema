@@ -57,4 +57,3 @@ com\csjl\soporte\controller\IncidenciaController.class
 com\csjl\soporte\controller\UsuarioController.class
 com\csjl\soporte\config\JwtFilter.class
 com\csjl\soporte\model\Incidencia$TipoIncidencia.class
-com\csjl\soporte\controller\AuthController.class

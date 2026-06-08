@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Registro de Usuario - CSJL</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      :root {
+        --navy: #0d1b2a;
+        --navy-mid: #1b2d42;
+        --gold: #c8a84b;
+        --gold-light: #e8cc7a;
+        --cream: #f5f0e8;
+      }
+
+      * {
+        font-family: "DM Sans", sans-serif;
+      }
+
+      h1,
+      h2,
+      h3,
+      .font-syne {
+        font-family: "Syne", sans-serif;
+      }
+
+      body {
+        background: var(--navy);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 650px;
+        background: rgba(27, 45, 66, 0.95);
+        border: 1px solid rgba(200, 168, 75, 0.25);
+        border-radius: 24px;
+        padding: 35px;
+        box-shadow: 0 0 60px rgba(200, 168, 75, 0.08);
+      }
+
+      .input-field {
+        width: 100%;
+        background: rgba(13, 27, 42, 0.7);
+        border: 1px solid rgba(200, 168, 75, 0.2);
+        color: var(--cream);
+        border-radius: 12px;
+        padding: 12px;
+      }
+
+      .input-field:focus {
+        outline: none;
+        border-color: var(--gold);
+      }
+
+      .label {
+        color: rgba(200, 168, 75, 0.9);
+        font-size: 12px;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+        display: block;
+      }
+
+      .btn-register {
+        width: 100%;
+        padding: 14px;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        background: linear-gradient(135deg, var(--gold), #a8873a);
+        color: var(--navy);
+        font-weight: bold;
+      }
+
+      .btn-register:hover {
+        background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      }
+
+      .btn-back {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        color: var(--gold);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card">
+      <div class="text-center mb-8">
+        <h1 class="text-3xl font-bold text-white">Registro de Usuario</h1>
+
+        <p class="mt-2" style="color: rgba(245, 240, 232, 0.6)">
+          Sistema de Soporte Tecnológico - CSJL
+        </p>
+      </div>
+
+      <form id="registroForm">
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="label">Nombres</label>
+            <input type="text" id="nombres" class="input-field" required />
+          </div>
+
+          <div>
+            <label class="label">Apellidos</label>
+            <input type="text" id="apellidos" class="input-field" required />
+          </div>
+
+          <div>
+            <label class="label">Correo</label>
+            <input type="email" id="email" class="input-field" required />
+          </div>
+
+          <div>
+            <label class="label">Teléfono</label>
+            <input type="text" id="telefono" class="input-field" />
+          </div>
+
+
+        <div class="mt-4">
+          <label class="label">Contraseña</label>
+          <input
+            type="password"
+            id="password"
+            class="input-field"
+            required
+            minlength="8"
+            pattern="^(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*._-]).{8,}$"
+            title="La contraseña debe tener mínimo 8 caracteres, una mayúscula, un número y un carácter especial"
+          />
+          <p style="font-size: 12px; color: #c8a84b; margin-top: 6px">
+            La contraseña debe tener mínimo 8 caracteres, una letra mayúscula,
+            un número y un carácter especial.
+          </p>
+        </div>
+
+        <div class="mt-6">
+          <button type="submit" class="btn-register">REGISTRAR USUARIO</button>
+        </div>
+      </form>
+
+      <a href="/index.html" class="btn-back"> ← Volver al Login </a>
+    </div>
+
+
+  <!-- Código JavaScript para manejar el registro de usuario -->
+
+    <script>
+      const API = "http://localhost:9091";
+
+      document
+        .getElementById("registroForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const body = {
+            nombres: document.getElementById("nombres").value,
+            apellidos: document.getElementById("apellidos").value,
+            email: document.getElementById("email").value,
+            telefono: document.getElementById("telefono").value,
+            area: document.getElementById("area").value,
+            cargo: document.getElementById("cargo").value,
+            password: document.getElementById("password").value,
+          };
+
+        //   caracteres especiales, un número y un carácter especial."
+        
+          const password = document.getElementById("password").value;
+
+          const passwordRegex =
+            /^(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*._-]).{8,}$/;
+
+          if (!passwordRegex.test(password)) {
+            alert(
+              "La contraseña debe tener mínimo 8 caracteres, una mayúscula, un número y un carácter especial.",
+            );
+            return;
+          }
+
+          try {
+            const res = await fetch(`${API}/api/auth/registro-usuario`, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(body),
+            });
+
+            const data = await res.json();
+
+            if (data.success) {
+              alert("Usuario registrado correctamente");
+              window.location.href = "/index.html";
+            } else {
+              alert(data.message);
+            }
+          } catch (error) {
+            console.error(error);
+            alert("Error al registrar usuario");
+          }
+        });
+    </script>
+  </body>
+</html>
