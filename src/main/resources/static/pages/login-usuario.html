@@ -75,9 +75,36 @@ Sistema de Soporte Tecnológico CSJL
 </div>
 
 <div class="mb-4">
-<label class="text-yellow-500 text-sm">Contraseña</label>
-<input type="password" id="password" class="input" required>
+  <label class="text-yellow-500 text-sm">Contraseña</label>
+
+  <div style="position: relative;">
+    <input
+      type="password"
+      id="password"
+      class="input"
+      required
+      style="padding-right:45px;"
+    >
+
+    <span
+      id="eyeIcon"
+      onclick="togglePassword()"
+      style="
+        position:absolute;
+        right:15px;
+        top:50%;
+        transform:translateY(-50%);
+        cursor:pointer;
+        color:#c8a84b;
+        font-size:20px;
+      "
+    >
+      👁
+    </span>
+  </div>
 </div>
+
+
 
 <button class="btn" type="submit">
 INGRESAR
@@ -105,6 +132,19 @@ INGRESAR
 <script>
 
 const API="http://localhost:9091";
+
+function togglePassword() {
+  const passwordInput = document.getElementById("password");
+  const eyeIcon = document.getElementById("eyeIcon");
+
+  if (passwordInput.type === "password") {
+    passwordInput.type = "text";
+    eyeIcon.textContent = "🙈";
+  } else {
+    passwordInput.type = "password";
+    eyeIcon.textContent = "👁";
+  }
+}
 
 document.getElementById("loginUsuarioForm")
 .addEventListener("submit",async(e)=>{

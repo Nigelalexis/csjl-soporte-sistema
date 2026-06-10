@@ -40,6 +40,7 @@ public class TicketService {
         incidencia.setUsuario(usuario);
 
         if (equipoId != null) {
+
             // equipo set via service layer if needed
         }
 
@@ -100,6 +101,7 @@ public class TicketService {
     }
 
     /** Cierra el ticket con la solución aplicada */
+    
     public Ticket cerrarTicket(Long ticketId, String solucion, String observaciones, Long usuarioId) {
         Ticket ticket = ticketRepository.findById(ticketId)
                 .orElseThrow(() -> new RuntimeException("Ticket no encontrado"));

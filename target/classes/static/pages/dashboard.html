@@ -582,7 +582,6 @@
     <!-- MAIN CONTENT -->
 
     <main class="main pt-14 md:pt-0">
-
       <!-- ============ DASHBOARD ============ -->
       <section id="sec-dashboard" class="fade-in">
         <div class="flex items-center justify-between mb-8">
@@ -956,7 +955,7 @@
       </div>
     </div>
 
- <!--        EDITAR TICKETS      -->
+    <!--        EDITAR TICKETS      -->
 
     <div class="modal-backdrop hidden" id="modalEditarTicket">
       <div class="modal">
@@ -975,12 +974,11 @@
         <input type="hidden" id="editTicketId" />
 
         <div class="space-y-4">
-
           <!-- NUEVOS CAMPOS -->
 
           <div>
             <label class="form-label">Título</label>
-            <input type="text" id="editTitulo" class="form-input" />
+            <input type="text" id="editTitulo" class="form-input" disabled />
           </div>
 
           <div>
@@ -1043,7 +1041,6 @@
         </div>
       </div>
     </div>
-
 
     <!-- Asignar Técnico -->
 
@@ -1489,7 +1486,7 @@
       }
 
       // ---- HELPERS ----
-      // BOTONES AGREGADOS DE EDITAR Y ELIMINAR TICKETS 
+      // BOTONES AGREGADOS DE EDITAR Y ELIMINAR TICKETS
 
       function renderTicketRows(tickets, mini) {
         if (!tickets.length)
